@@ -26,7 +26,8 @@ final class FocusPark {
         )
         p.alphaValue = 0
         p.hasShadow = false
-        p.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
+        // Off full-screen Spaces, as the bar is (BarPanel); it still takes the focus.
+        p.collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenNone]
         return p
     }()
 

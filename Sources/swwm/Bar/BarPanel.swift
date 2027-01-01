@@ -34,7 +34,10 @@ final class BarPanel: NSPanel {
         // takes every click. The bar steps aside when the menu is revealed
         // (BarController.setAside).
         level = .statusBar
-        collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle]
+        // fullScreenNone: on every Space but full-screen ones. Any window of swwm's
+        // there, even a transparent one, keeps macOS from sending full-screen
+        // video straight to the display.
+        collectionBehavior = [.canJoinAllSpaces, .stationary, .ignoresCycle, .fullScreenNone]
         hasShadow = false
         animationBehavior = .none  // AppKit's default zooms the window; fade() only fades
         isOpaque = false
